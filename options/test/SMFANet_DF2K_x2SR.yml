@@ -1,0 +1,99 @@
+# general settings
+name: SMFAN_x2
+model_type: SRModel
+scale: 2
+num_gpu: 1
+manual_seed: 0
+
+datasets:
+  test_1:  # the 1st test dataset
+    task: SR
+    name: Set5
+    type: PairedImageDataset
+    dataroot_gt: /mnt/HDD_2T/dataset/sr/Set5/GTmod12
+    dataroot_lq: /mnt/HDD_2T/dataset/sr/Set5/LRbicx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+  test_2:  # the 2st test dataset
+    task: SR
+    name: Set14
+    type: PairedImageDataset
+    dataroot_gt: /mnt/HDD_2T/dataset/sr/Set14/GTmod12
+    dataroot_lq: /mnt/HDD_2T/dataset/sr/Set14/LRbicx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+  test_3:  # the 3st test dataset
+    task: SR
+    name: B100
+    type: PairedImageDataset
+    dataroot_gt: /mnt/HDD_2T/dataset/sr/BSDS100/GTmod12
+    dataroot_lq: /mnt/HDD_2T/dataset/sr/BSDS100/LRbicx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+  test_4:  # the 4st test dataset
+    task: SR
+    name: Urban100
+    type: PairedImageDataset
+    dataroot_gt: /mnt/HDD_2T/dataset/sr/Urban100/GTmod12
+    dataroot_lq: /mnt/HDD_2T/dataset/sr/Urban100/LRbicx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+  test_5:  # the 5st test dataset
+    task: SR
+    name: Manga109
+    type: PairedImageDataset
+    dataroot_gt: /mnt/HDD_2T/dataset/sr/Manga109/GTmod12
+    dataroot_lq: /mnt/HDD_2T/dataset/sr/Manga109/LRbicx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+
+#network_g:
+#  type: SMFANet
+#  dim: 40
+#  n_blocks: 16
+#  ffn_scale: 2
+#  upscaling_factor: 2
+# network structures
+network_g:
+  type: SMFANet
+  dim: 80
+  n_blocks: 22
+  ffn_scale: 2
+  upscaling_factor: 2
+
+
+
+# path# path
+path:
+  pretrain_network_g: /mnt/HDD_2T/zhj/SMFANet/experiments/SAFMNet_train_DIV2K_100w_x2SR/models/net_g_855000.pth
+
+  strict_load_g: true
+  param_key: ~
+# validation settings
+
+val:
+#  save_img: false
+  save_img: true
+  flip_seq: true
+  center_frame_only: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 2
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 2
+      test_y_channel: true
